@@ -1,0 +1,84 @@
+/*
+Você foi contratado para criar um sistema simples que calcula a pontuação final de um piloto em uma corrida de automobilismo.
+
+O sistema deve considerar as seguintes regras de pontuação:
+
+Posição final na corrida:
+
+1º lugar → +25 pontos
+
+2º lugar → +18 pontos
+
+3º lugar → +15 pontos
+
+4º a 10º lugar → +10 pontos
+
+Acima de 10º → +5 pontos
+
+Volta mais rápida:
+
+Se o piloto fez a volta mais rápida → +3 pontos
+
+Penalidades:
+
+Cada infração (por exemplo, cortar curva ou toque ilegal) → -2 pontos
+
+Se o piloto for desclassificado, pontuação total = 0
+
+Bonus de consistência:
+
+Se o piloto não tiver nenhuma penalidade e terminar no top 3, ganha +5 pontos extras.
+
+*/
+import java.util.Scanner;
+
+public class Main{
+    public static void main(String[] args){
+        Scanner scan = new Scanner(System.in);
+        
+        int ponto = 0;
+        
+        System.out.println("Posição Final: ");
+        int posicao = scan.nextInt();
+        
+        System.out.println("Fez a volta mais rapido?[s/n]");
+        char voltaRapida = scan.next().charAt(0);
+        
+        System.out.println("Quantas penalidades?");
+        int penalidade = scan.nextInt();
+        
+        System.out.println("Foi desclassificado?");
+        char desclassificacao = scan.next().charAt(0);
+        if (desclassificacao == 's'){
+            ponto = 0;
+        }
+        else{
+            if (posicao == 1){
+                ponto = 25;
+            }
+            else if (posicao == 2){
+                ponto = 18;
+            }
+            else if (posicao == 3){
+                ponto = 15;
+            }
+            else if (posicao >= 4 || posicao <= 10){
+                ponto = 10;
+            }
+            else if (posicao > 10){
+                ponto = 5;
+            }
+            
+            if (voltaRapida =='s'){
+                ponto += 3;
+            }
+            if (posicao <=3 && penalidade == 0){
+                ponto += 5;
+            }
+            
+            ponto -= penalidade * 2;
+        }
+        System.out.println("Pontuação final: ");
+        System.out.println(ponto);
+    }
+}
