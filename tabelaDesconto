@@ -1,0 +1,30 @@
+import java.util.Scanner;
+
+public class Main{
+    public static void main(String[] args){
+        
+        Scanner scan = new Scanner(System.in);
+        
+        System.out.println("---Tabela de Desconto---");
+        System.out.println("R$ 100 -> Sem desconto");
+        System.out.println("R$ 100,01 - R$ 500,00 -> 10%");
+        System.out.println("R$ +500 -> 20%");
+        
+        System.out.println("Valor pago: ");
+        double valorPago = scan.nextDouble();
+        
+        if (valorPago <= 100){
+            System.out.println("Valor sem Desconto");
+        }
+        else if (valorPago >= 100.01 && valorPago <=500.00){
+            double desconto = valorPago-(valorPago*0.10);
+            System.out.println("Valor do desconto de 10%");
+            System.out.println("Valor total com desconto: "+desconto);
+        }
+        else{
+            double desconto = valorPago-(valorPago*0.20);
+            System.out.println("Valor do desconto de 20%");
+            System.out.println("Valor total com desconto: "+desconto);
+        }
+    }
+}
